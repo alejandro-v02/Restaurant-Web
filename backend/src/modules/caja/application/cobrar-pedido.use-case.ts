@@ -1,4 +1,9 @@
-import { ConflictException, Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  ConflictException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PEDIDO_REPOSITORY } from '../../pedidos/domain/ports/pedido.repository.port';
 import type { PedidoRepository } from '../../pedidos/domain/ports/pedido.repository.port';
 import { PEDIDO_ITEM_REPOSITORY } from '../../pedidos/domain/ports/pedido-item.repository.port';
@@ -12,6 +17,7 @@ import type { PagoRepository } from '../domain/ports/pago.repository.port';
 import { EstadoPedido } from '../../pedidos/domain/entities/pedido.entity';
 import { EstadoMesa } from '../../mesas/domain/entities/mesa.entity';
 import { Pago, MetodoPago } from '../domain/entities/pago.entity';
+import { calcularTotalPedido } from '../../pedidos/domain/calcular-total-pedido';
 
 export interface CobrarPedidoInput {
   metodo: MetodoPago;
@@ -21,7 +27,8 @@ export interface CobrarPedidoInput {
 @Injectable()
 export class CobrarPedidoUseCase {
   constructor(
-    @Inject(PEDIDO_REPOSITORY) private readonly pedidoRepository: PedidoRepository,
+    @Inject(PEDIDO_REPOSITORY)
+    private readonly pedidoRepository: PedidoRepository,
     @Inject(PEDIDO_ITEM_REPOSITORY)
     private readonly pedidoItemRepository: PedidoItemRepository,
     @Inject(MESA_REPOSITORY) private readonly mesaRepository: MesaRepository,
@@ -29,10 +36,16 @@ export class CobrarPedidoUseCase {
     @Inject(PAGO_REPOSITORY) private readonly pagoRepository: PagoRepository,
   ) {}
 
-  async execute(pedidoId: string, cajeroId: string, input: CobrarPedidoInput): Promise<Pago> {
+  async execute(
+    pedidoId: string,
+    cajeroId: string,
+    input: CobrarPedidoInput,
+  ): Promise<Pago> {
     const turno = await this.turnoRepository.findAbiertoPorCajero(cajeroId);
     if (!turno) {
-      throw new ConflictException('Tenés que abrir un turno de caja antes de cobrar');
+      throw new ConflictException(
+        'Tenés que abrir un turno de caja antes de cobrar',
+      );
     }
 
     const pedido = await this.pedidoRepository.findById(pedidoId);
@@ -40,11 +53,13 @@ export class CobrarPedidoUseCase {
       throw new NotFoundException('Pedido no encontrado');
     }
     if (pedido.estado !== EstadoPedido.SERVIDO) {
-      throw new ConflictException('Ese pedido todavía no está listo para cobrar');
+      throw new ConflictException(
+        'Ese pedido todavía no está listo para cobrar',
+      );
     }
 
     const items = await this.pedidoItemRepository.findByPedido(pedidoId);
-    const total = items.reduce((suma, item) => suma + item.cantidad * item.precioUnitario, 0);
+    const total = calcularTotalPedido(items);
 
     const pago = await this.pagoRepository.save(
       new Pago({
