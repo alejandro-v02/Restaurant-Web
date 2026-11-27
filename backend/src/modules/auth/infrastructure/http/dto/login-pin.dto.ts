@@ -7,6 +7,7 @@ export class LoginPinDto {
   @Length(1, 30)
   codigo!: string;
 
+  @TrimString()
   @IsString()
   @Length(4, 8)
   pin!: string;

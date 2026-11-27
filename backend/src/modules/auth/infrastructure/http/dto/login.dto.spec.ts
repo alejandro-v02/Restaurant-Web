@@ -17,10 +17,11 @@ describe('Login DTOs', () => {
   it('trims a waiter code before validating it', async () => {
     const dto = plainToInstance(LoginPinDto, {
       codigo: '  MESERO-1  ',
-      pin: '1234',
+      pin: ' 1234 ',
     });
 
     await expect(validate(dto)).resolves.toHaveLength(0);
     expect(dto.codigo).toBe('MESERO-1');
+    expect(dto.pin).toBe('1234');
   });
 });

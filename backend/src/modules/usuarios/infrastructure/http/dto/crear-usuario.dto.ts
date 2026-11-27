@@ -28,6 +28,7 @@ export class CrearUsuarioDto {
   codigo?: string;
 
   @ValidateIf((dto: CrearUsuarioDto) => dto.rol === RolUsuario.MESERO)
+  @TrimString()
   @IsString()
   @Length(4, 12)
   pin?: string;

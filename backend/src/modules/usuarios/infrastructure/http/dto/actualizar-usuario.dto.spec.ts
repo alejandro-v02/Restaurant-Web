@@ -10,4 +10,11 @@ describe('ActualizarUsuarioDto', () => {
 
     expect(errors.some((error) => error.property === 'activo')).toBe(true);
   });
+
+  it('trims a replacement PIN before it is hashed', async () => {
+    const dto = plainToInstance(ActualizarUsuarioDto, { pin: ' 1234 ' });
+
+    await expect(validate(dto)).resolves.toHaveLength(0);
+    expect(dto.pin).toBe('1234');
+  });
 });

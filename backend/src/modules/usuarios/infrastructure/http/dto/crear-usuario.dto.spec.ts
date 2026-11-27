@@ -16,4 +16,16 @@ describe('CrearUsuarioDto', () => {
 
     expect(errors.some((error) => error.property === 'nombre')).toBe(true);
   });
+
+  it('trims a waiter PIN before storing it', async () => {
+    const dto = plainToInstance(CrearUsuarioDto, {
+      nombre: 'Mesero',
+      rol: RolUsuario.MESERO,
+      codigo: 'M1',
+      pin: ' 1234 ',
+    });
+
+    await expect(validate(dto)).resolves.toHaveLength(0);
+    expect(dto.pin).toBe('1234');
+  });
 });

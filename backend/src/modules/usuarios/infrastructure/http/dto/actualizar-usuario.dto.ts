@@ -18,6 +18,7 @@ export class ActualizarUsuarioDto {
   password?: string;
 
   @ValidateIf((_, value) => value !== undefined)
+  @TrimString()
   @IsString()
   @Length(4, 12)
   pin?: string;
