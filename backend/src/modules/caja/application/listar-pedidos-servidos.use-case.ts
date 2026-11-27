@@ -49,6 +49,15 @@ export class ListarPedidosServidosUseCase {
       this.productoRepository.findAll(),
       this.usuarioRepository.findAll(),
     ]);
+    const itemsPorPedido = await Promise.all(
+      pedidos.map(
+        async (pedido) =>
+          [
+            pedido,
+            await this.pedidoItemRepository.findByPedido(pedido.id),
+          ] as const,
+      ),
+    );
 
     const mesasPorId = new Map(mesas.map((mesa) => [mesa.id, mesa]));
     const productosPorId = new Map(
@@ -60,8 +69,7 @@ export class ListarPedidosServidosUseCase {
 
     const resultado: PedidoCaja[] = [];
 
-    for (const pedido of pedidos) {
-      const items = await this.pedidoItemRepository.findByPedido(pedido.id);
+    for (const [pedido, items] of itemsPorPedido) {
       const mesa = mesasPorId.get(pedido.mesaId);
       const mesero = usuariosPorId.get(pedido.meseroId);
 
