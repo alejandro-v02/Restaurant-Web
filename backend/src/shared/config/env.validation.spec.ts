@@ -36,4 +36,24 @@ describe('envValidationSchema', () => {
 
     expect(error).toBeUndefined();
   });
+
+  it('requires a long JWT secret in production', () => {
+    const { error } = envValidationSchema.validate({
+      ...requiredValues,
+      NODE_ENV: 'production',
+      JWT_SECRET: 'too-short',
+    });
+
+    expect(error).toBeDefined();
+  });
+
+  it('accepts the configured development secret outside production', () => {
+    const { error } = envValidationSchema.validate({
+      ...requiredValues,
+      NODE_ENV: 'development',
+      JWT_SECRET: 'too-short',
+    });
+
+    expect(error).toBeUndefined();
+  });
 });
