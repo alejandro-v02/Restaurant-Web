@@ -26,7 +26,8 @@ export interface AgregarItemPedidoInput {
 @Injectable()
 export class AgregarItemPedidoUseCase {
   constructor(
-    @Inject(PEDIDO_REPOSITORY) private readonly pedidoRepository: PedidoRepository,
+    @Inject(PEDIDO_REPOSITORY)
+    private readonly pedidoRepository: PedidoRepository,
     @Inject(PEDIDO_ITEM_REPOSITORY)
     private readonly pedidoItemRepository: PedidoItemRepository,
     @Inject(MESA_REPOSITORY) private readonly mesaRepository: MesaRepository,
@@ -45,7 +46,10 @@ export class AgregarItemPedidoUseCase {
       throw new NotFoundException('Pedido no encontrado');
     }
 
-    if (pedido.estado === EstadoPedido.CERRADO || pedido.estado === EstadoPedido.CANCELADO) {
+    if (
+      pedido.estado === EstadoPedido.CERRADO ||
+      pedido.estado === EstadoPedido.CANCELADO
+    ) {
       throw new ConflictException('El pedido ya está cerrado');
     }
 
@@ -56,14 +60,16 @@ export class AgregarItemPedidoUseCase {
       }
     }
 
+    const producto = await this.productoRepository.findById(input.productoId);
+    if (!producto || !producto.disponible) {
+      throw new BadRequestException(
+        'El producto no existe o no está disponible',
+      );
+    }
+
     if (pedido.estado === EstadoPedido.SERVIDO) {
       pedido.estado = EstadoPedido.ENVIADO_COCINA;
       await this.pedidoRepository.save(pedido);
-    }
-
-    const producto = await this.productoRepository.findById(input.productoId);
-    if (!producto || !producto.disponible) {
-      throw new BadRequestException('El producto no existe o no está disponible');
     }
 
     const item = new PedidoItem({

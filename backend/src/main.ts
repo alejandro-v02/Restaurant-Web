@@ -1,14 +1,15 @@
 import { NestFactory } from '@nestjs/core';
 import { ConfigService } from '@nestjs/config';
 import { ValidationPipe } from '@nestjs/common';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
 import { AppConfig } from './shared/config/configuration';
 import { esOrigenPermitido } from './shared/config/es-origen-permitido';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
+  const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const configService = app.get(ConfigService);
-  const config = configService.get<AppConfig>('app')!;
+  const config = configService.getOrThrow<AppConfig>('app');
 
   app.enableCors({
     origin: (origin, callback) => {
@@ -32,4 +33,4 @@ async function bootstrap() {
   await app.listen(config.port);
 }
 
-bootstrap();
+void bootstrap();

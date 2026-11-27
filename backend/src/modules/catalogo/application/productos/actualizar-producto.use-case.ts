@@ -1,4 +1,9 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Inject,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { PRODUCTO_REPOSITORY } from '../../domain/ports/producto.repository.port';
 import type { ProductoRepository } from '../../domain/ports/producto.repository.port';
 import { CATEGORIA_REPOSITORY } from '../../domain/ports/categoria.repository.port';
@@ -31,15 +36,20 @@ export class ActualizarProductoUseCase {
     }
 
     if (input.categoriaId) {
-      const categoria = await this.categoriaRepository.findById(input.categoriaId);
+      const categoria = await this.categoriaRepository.findById(
+        input.categoriaId,
+      );
       if (!categoria) {
         throw new NotFoundException('La categoría indicada no existe');
+      }
+      if (!categoria.activo) {
+        throw new BadRequestException(
+          'No se pueden agregar productos a una categoría inactiva',
+        );
       }
     }
 
     Object.assign(producto, input);
-    await this.productoRepository.save(producto);
-
-    return (await this.productoRepository.findById(id))!;
+    return this.productoRepository.save(producto);
   }
 }

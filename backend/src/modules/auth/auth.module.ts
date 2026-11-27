@@ -17,7 +17,7 @@ import { AppConfig } from '../../shared/config/configuration';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) => {
-        const config = configService.get<AppConfig>('app')!;
+        const config = configService.getOrThrow<AppConfig>('app');
         return {
           secret: config.jwt.secret,
           signOptions: { expiresIn: config.jwt.expiresIn as StringValue },

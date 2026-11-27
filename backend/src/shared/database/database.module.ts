@@ -10,7 +10,7 @@ import { buildTypeOrmOptions } from './typeorm.options';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (configService: ConfigService) =>
-        buildTypeOrmOptions(configService.get<AppConfig>('app')!),
+        buildTypeOrmOptions(configService.getOrThrow<AppConfig>('app')),
     }),
   ],
 })

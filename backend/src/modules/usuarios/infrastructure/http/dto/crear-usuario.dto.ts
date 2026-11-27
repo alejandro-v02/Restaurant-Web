@@ -1,7 +1,9 @@
 import { IsEmail, IsEnum, IsString, Length, ValidateIf } from 'class-validator';
 import { RolUsuario } from '../../../domain/entities/usuario.entity';
+import { TrimString } from '../../../../../shared/transformers/trim-string.decorator';
 
 export class CrearUsuarioDto {
+  @TrimString()
   @IsString()
   @Length(1, 150)
   nombre!: string;
@@ -10,6 +12,7 @@ export class CrearUsuarioDto {
   rol!: RolUsuario;
 
   @ValidateIf((dto: CrearUsuarioDto) => dto.rol !== RolUsuario.MESERO)
+  @TrimString()
   @IsEmail()
   email?: string;
 
@@ -19,11 +22,13 @@ export class CrearUsuarioDto {
   password?: string;
 
   @ValidateIf((dto: CrearUsuarioDto) => dto.rol === RolUsuario.MESERO)
+  @TrimString()
   @IsString()
   @Length(1, 30)
   codigo?: string;
 
   @ValidateIf((dto: CrearUsuarioDto) => dto.rol === RolUsuario.MESERO)
+  @TrimString()
   @IsString()
   @Length(4, 12)
   pin?: string;

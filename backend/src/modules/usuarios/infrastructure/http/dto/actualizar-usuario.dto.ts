@@ -1,21 +1,24 @@
-import { IsBoolean, IsOptional, IsString, Length } from 'class-validator';
+import { IsBoolean, IsString, Length, ValidateIf } from 'class-validator';
+import { TrimString } from '../../../../../shared/transformers/trim-string.decorator';
 
 export class ActualizarUsuarioDto {
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
+  @TrimString()
   @IsString()
   @Length(1, 150)
   nombre?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsBoolean()
   activo?: boolean;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsString()
   @Length(8, 100)
   password?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
+  @TrimString()
   @IsString()
   @Length(4, 12)
   pin?: string;

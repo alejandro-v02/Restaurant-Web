@@ -10,6 +10,7 @@ import type { ProductoRepository } from '../../catalogo/domain/ports/producto.re
 import { USUARIO_REPOSITORY } from '../../usuarios/domain/ports/usuario.repository.port';
 import type { UsuarioRepository } from '../../usuarios/domain/ports/usuario.repository.port';
 import { EstadoPedido } from '../../pedidos/domain/entities/pedido.entity';
+import { calcularTotalPedido } from '../../pedidos/domain/calcular-total-pedido';
 
 export interface ItemCaja {
   productoNombre: string;
@@ -30,12 +31,15 @@ export interface PedidoCaja {
 @Injectable()
 export class ListarPedidosServidosUseCase {
   constructor(
-    @Inject(PEDIDO_REPOSITORY) private readonly pedidoRepository: PedidoRepository,
+    @Inject(PEDIDO_REPOSITORY)
+    private readonly pedidoRepository: PedidoRepository,
     @Inject(PEDIDO_ITEM_REPOSITORY)
     private readonly pedidoItemRepository: PedidoItemRepository,
     @Inject(MESA_REPOSITORY) private readonly mesaRepository: MesaRepository,
-    @Inject(PRODUCTO_REPOSITORY) private readonly productoRepository: ProductoRepository,
-    @Inject(USUARIO_REPOSITORY) private readonly usuarioRepository: UsuarioRepository,
+    @Inject(PRODUCTO_REPOSITORY)
+    private readonly productoRepository: ProductoRepository,
+    @Inject(USUARIO_REPOSITORY)
+    private readonly usuarioRepository: UsuarioRepository,
   ) {}
 
   async execute(): Promise<PedidoCaja[]> {
@@ -45,15 +49,27 @@ export class ListarPedidosServidosUseCase {
       this.productoRepository.findAll(),
       this.usuarioRepository.findAll(),
     ]);
+    const itemsPorPedido = await Promise.all(
+      pedidos.map(
+        async (pedido) =>
+          [
+            pedido,
+            await this.pedidoItemRepository.findByPedido(pedido.id),
+          ] as const,
+      ),
+    );
 
     const mesasPorId = new Map(mesas.map((mesa) => [mesa.id, mesa]));
-    const productosPorId = new Map(productos.map((producto) => [producto.id, producto]));
-    const usuariosPorId = new Map(usuarios.map((usuario) => [usuario.id, usuario]));
+    const productosPorId = new Map(
+      productos.map((producto) => [producto.id, producto]),
+    );
+    const usuariosPorId = new Map(
+      usuarios.map((usuario) => [usuario.id, usuario]),
+    );
 
     const resultado: PedidoCaja[] = [];
 
-    for (const pedido of pedidos) {
-      const items = await this.pedidoItemRepository.findByPedido(pedido.id);
+    for (const [pedido, items] of itemsPorPedido) {
       const mesa = mesasPorId.get(pedido.mesaId);
       const mesero = usuariosPorId.get(pedido.meseroId);
 
@@ -67,12 +83,14 @@ export class ListarPedidosServidosUseCase {
           cantidad: item.cantidad,
           precioUnitario: item.precioUnitario,
         })),
-        total: items.reduce((suma, item) => suma + item.cantidad * item.precioUnitario, 0),
+        total: calcularTotalPedido(items),
         actualizadoEn: pedido.updatedAt,
       });
     }
 
-    resultado.sort((a, b) => a.actualizadoEn.getTime() - b.actualizadoEn.getTime());
+    resultado.sort(
+      (a, b) => a.actualizadoEn.getTime() - b.actualizadoEn.getTime(),
+    );
     return resultado;
   }
 }
