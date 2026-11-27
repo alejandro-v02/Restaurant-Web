@@ -1,10 +1,21 @@
-import { IsBoolean, IsEnum, IsNumber, IsOptional, IsString, IsUUID, Length, Min } from 'class-validator';
+import {
+  IsBoolean,
+  IsEnum,
+  IsNumber,
+  IsOptional,
+  IsString,
+  IsUUID,
+  Length,
+  Min,
+} from 'class-validator';
 import { TipoImpuesto } from '../../../domain/entities/producto.entity';
+import { TrimString } from '../../../../../shared/transformers/trim-string.decorator';
 
 export class CrearProductoDto {
   @IsUUID()
   categoriaId!: string;
 
+  @TrimString()
   @IsString()
   @Length(1, 150)
   nombre!: string;

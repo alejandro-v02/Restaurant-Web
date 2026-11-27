@@ -9,6 +9,7 @@ import {
   Min,
 } from 'class-validator';
 import { TipoImpuesto } from '../../../domain/entities/producto.entity';
+import { TrimString } from '../../../../../shared/transformers/trim-string.decorator';
 
 export class ActualizarProductoDto {
   @IsOptional()
@@ -16,6 +17,7 @@ export class ActualizarProductoDto {
   categoriaId?: string;
 
   @IsOptional()
+  @TrimString()
   @IsString()
   @Length(1, 150)
   nombre?: string;

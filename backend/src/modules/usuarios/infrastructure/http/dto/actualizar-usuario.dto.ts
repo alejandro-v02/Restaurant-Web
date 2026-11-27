@@ -1,7 +1,9 @@
 import { IsBoolean, IsOptional, IsString, Length } from 'class-validator';
+import { TrimString } from '../../../../../shared/transformers/trim-string.decorator';
 
 export class ActualizarUsuarioDto {
   @IsOptional()
+  @TrimString()
   @IsString()
   @Length(1, 150)
   nombre?: string;
