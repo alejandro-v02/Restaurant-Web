@@ -21,6 +21,7 @@ export class CrearProductoDto {
   nombre!: string;
 
   @IsOptional()
+  @TrimString()
   @IsString()
   @Length(0, 500)
   descripcion?: string;
