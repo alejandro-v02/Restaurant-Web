@@ -16,15 +16,16 @@ export class ActualizarCategoriaUseCase {
     private readonly categoriaRepository: CategoriaRepository,
   ) {}
 
-  async execute(id: string, input: ActualizarCategoriaInput): Promise<Categoria> {
+  async execute(
+    id: string,
+    input: ActualizarCategoriaInput,
+  ): Promise<Categoria> {
     const categoria = await this.categoriaRepository.findById(id);
     if (!categoria) {
       throw new NotFoundException('Categoría no encontrada');
     }
 
     Object.assign(categoria, input);
-    await this.categoriaRepository.save(categoria);
-
-    return (await this.categoriaRepository.findById(id))!;
+    return this.categoriaRepository.save(categoria);
   }
 }
