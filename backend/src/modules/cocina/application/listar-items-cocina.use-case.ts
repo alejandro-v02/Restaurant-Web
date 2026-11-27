@@ -27,12 +27,15 @@ export interface ItemCocina {
 @Injectable()
 export class ListarItemsCocinaUseCase {
   constructor(
-    @Inject(PEDIDO_REPOSITORY) private readonly pedidoRepository: PedidoRepository,
+    @Inject(PEDIDO_REPOSITORY)
+    private readonly pedidoRepository: PedidoRepository,
     @Inject(PEDIDO_ITEM_REPOSITORY)
     private readonly pedidoItemRepository: PedidoItemRepository,
     @Inject(MESA_REPOSITORY) private readonly mesaRepository: MesaRepository,
-    @Inject(PRODUCTO_REPOSITORY) private readonly productoRepository: ProductoRepository,
-    @Inject(USUARIO_REPOSITORY) private readonly usuarioRepository: UsuarioRepository,
+    @Inject(PRODUCTO_REPOSITORY)
+    private readonly productoRepository: ProductoRepository,
+    @Inject(USUARIO_REPOSITORY)
+    private readonly usuarioRepository: UsuarioRepository,
   ) {}
 
   async execute(): Promise<ItemCocina[]> {
@@ -42,6 +45,15 @@ export class ListarItemsCocinaUseCase {
       this.mesaRepository.findAll(),
       this.usuarioRepository.findAll(),
     ]);
+    const itemsPorPedido = await Promise.all(
+      pedidos.map(
+        async (pedido) =>
+          [
+            pedido,
+            await this.pedidoItemRepository.findByPedido(pedido.id),
+          ] as const,
+      ),
+    );
 
     const productosDeCocina = new Map(
       productos
@@ -49,12 +61,13 @@ export class ListarItemsCocinaUseCase {
         .map((producto) => [producto.id, producto]),
     );
     const mesasPorId = new Map(mesas.map((mesa) => [mesa.id, mesa]));
-    const usuariosPorId = new Map(usuarios.map((usuario) => [usuario.id, usuario]));
+    const usuariosPorId = new Map(
+      usuarios.map((usuario) => [usuario.id, usuario]),
+    );
 
     const resultado: ItemCocina[] = [];
 
-    for (const pedido of pedidos) {
-      const items = await this.pedidoItemRepository.findByPedido(pedido.id);
+    for (const [pedido, items] of itemsPorPedido) {
       const mesa = mesasPorId.get(pedido.mesaId);
       const mesero = usuariosPorId.get(pedido.meseroId);
 
