@@ -23,4 +23,12 @@ describe('Pedido item note DTOs', () => {
     await expect(validate(dto)).resolves.toHaveLength(0);
     expect(dto.notas).toBe('extra salsa');
   });
+
+  it('rejects null quantities in item updates', async () => {
+    const dto = plainToInstance(ActualizarItemDto, { cantidad: null });
+
+    const errors = await validate(dto);
+
+    expect(errors.some((error) => error.property === 'cantidad')).toBe(true);
+  });
 });

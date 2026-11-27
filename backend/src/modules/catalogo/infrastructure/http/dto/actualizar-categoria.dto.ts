@@ -1,26 +1,26 @@
 import {
   IsBoolean,
   IsInt,
-  IsOptional,
   IsString,
   Length,
   Min,
+  ValidateIf,
 } from 'class-validator';
 import { TrimString } from '../../../../../shared/transformers/trim-string.decorator';
 
 export class ActualizarCategoriaDto {
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @TrimString()
   @IsString()
   @Length(1, 100)
   nombre?: string;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(0)
   orden?: number;
 
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsBoolean()
   activo?: boolean;
 }

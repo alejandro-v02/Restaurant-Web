@@ -1,8 +1,15 @@
-import { IsInt, IsOptional, IsString, Length, Min } from 'class-validator';
+import {
+  IsInt,
+  IsOptional,
+  IsString,
+  Length,
+  Min,
+  ValidateIf,
+} from 'class-validator';
 import { TrimString } from '../../../../../shared/transformers/trim-string.decorator';
 
 export class ActualizarItemDto {
-  @IsOptional()
+  @ValidateIf((_, value) => value !== undefined)
   @IsInt()
   @Min(1)
   cantidad?: number;
