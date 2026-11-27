@@ -1,4 +1,5 @@
 import { IsInt, IsOptional, IsString, Length, Min } from 'class-validator';
+import { TrimString } from '../../../../../shared/transformers/trim-string.decorator';
 
 export class ActualizarItemDto {
   @IsOptional()
@@ -7,6 +8,7 @@ export class ActualizarItemDto {
   cantidad?: number;
 
   @IsOptional()
+  @TrimString()
   @IsString()
   @Length(0, 300)
   notas?: string;
