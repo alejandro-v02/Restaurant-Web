@@ -18,14 +18,14 @@
     </div>
   </div>
 } @else {
-  <div class="mb-4 flex items-center justify-between border border-gray-300 p-3">
+  <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border border-gray-300 p-3">
     <span class="text-sm">
       Turno abierto · caja inicial ${{ turno()!.montoApertura }}
     </span>
     @if (!mostrarCerrar()) {
       <ui-button variant="secondary" (pressed)="onMostrarCerrar()">Cerrar turno</ui-button>
     } @else {
-      <div class="flex items-center gap-2">
+      <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
         <ui-input
           type="text"
           placeholder="Monto final en caja"
@@ -40,7 +40,7 @@
 
   <div class="flex flex-col gap-3">
     @for (pedido of pedidos(); track pedido.pedidoId) {
-      <div class="border border-gray-300 p-3">
+      <div class="border border-gray-300 p-3 transition-colors hover:border-gray-400">
         <div class="flex items-center justify-between">
           <span class="text-lg font-semibold">Mesa {{ pedido.mesaNumero }}</span>
           <span class="text-lg font-bold">${{ pedido.total }}</span>
