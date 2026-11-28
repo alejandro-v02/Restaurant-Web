@@ -8,10 +8,11 @@
       @for (item of navItems(); track item.path) {
         @if (item.enabled) {
           <a
-            class="border border-gray-300 px-3 py-2 text-sm"
+            class="border border-gray-300 px-3 py-2 text-sm hover:bg-gray-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
             [routerLink]="item.path"
-            routerLinkActive="font-semibold"
+            routerLinkActive="bg-gray-100 font-semibold"
             [routerLinkActiveOptions]="{ exact: true }"
+            routerLinkActiveAriaCurrentWhenActive="page"
           >
             {{ item.label }}
           </a>
