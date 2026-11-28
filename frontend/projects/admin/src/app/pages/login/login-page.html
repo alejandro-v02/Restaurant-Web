@@ -2,16 +2,18 @@
   <div class="mb-4 flex gap-2">
     <button
       type="button"
-      class="flex-1 border px-3 py-2 text-sm"
+      class="flex-1 border px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       [class]="modo() === 'empleado' ? 'border-gray-900 font-semibold' : 'border-gray-300'"
+      [attr.aria-pressed]="modo() === 'empleado'"
       (click)="onCambiarModo('empleado')"
     >
       Empleado
     </button>
     <button
       type="button"
-      class="flex-1 border px-3 py-2 text-sm"
+      class="flex-1 border px-3 py-2 text-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
       [class]="modo() === 'mesero' ? 'border-gray-900 font-semibold' : 'border-gray-300'"
+      [attr.aria-pressed]="modo() === 'mesero'"
       (click)="onCambiarModo('mesero')"
     >
       Mesero
