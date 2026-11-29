@@ -79,6 +79,7 @@
             @if (cantidadDe(producto.id) > 0) {
               <ui-input
                 class="mt-2 block"
+                [ariaLabel]="'Notas para ' + producto.nombre"
                 placeholder="Notas (opcional)"
                 [ngModel]="notaDe(producto.id)"
                 (ngModelChange)="onNotaInput(producto.id, $event)"

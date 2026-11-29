@@ -19,6 +19,7 @@ export class InputAtom implements ControlValueAccessor {
   readonly id = input<string>('');
   readonly type = input<InputType>('text');
   readonly placeholder = input('');
+  readonly ariaLabel = input<string | null>(null);
   readonly autocomplete = input('off');
   readonly inputmode = input<'text' | 'numeric'>('text');
 
