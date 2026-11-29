@@ -1,8 +1,8 @@
 @if (cargando()) {
-  <p class="text-sm text-gray-500">Cargando…</p>
+  <p class="text-sm text-gray-500" role="status" aria-live="polite">Cargando…</p>
 } @else {
   @if (errorConexion()) {
-    <p class="mb-4 border border-gray-300 p-3 text-base font-semibold text-red-600">
+    <p class="mb-4 border border-gray-300 p-3 text-base font-semibold text-red-600" role="alert">
       ⚠ No se pudo conectar con el sistema — esta lista puede estar desactualizada
     </p>
   }
