@@ -34,6 +34,7 @@ export class MesasPage {
   readonly personas = signal('');
 
   readonly estadoPedidoPorMesa = signal<Record<string, string>>({});
+  private secuenciaEstadosPedidos = 0;
 
   readonly misMesas = computed(() =>
     this.mesas().filter((mesa) => mesa.meseroId === this.usuario()?.id),
@@ -163,6 +164,7 @@ export class MesasPage {
   }
 
   private cargarEstadosPedidos(): void {
+    const secuencia = ++this.secuenciaEstadosPedidos;
     const mias = this.misMesas();
     if (mias.length === 0) {
       this.estadoPedidoPorMesa.set({});
@@ -171,6 +173,9 @@ export class MesasPage {
 
     forkJoin(mias.map((mesa) => this.pedidoService.obtenerPorMesa(mesa.id))).subscribe({
       next: (resultados) => {
+        if (secuencia !== this.secuenciaEstadosPedidos) {
+          return;
+        }
         const mapa: Record<string, string> = {};
         mias.forEach((mesa, indice) => {
           const activo = resultados[indice];
@@ -181,6 +186,9 @@ export class MesasPage {
         this.estadoPedidoPorMesa.set(mapa);
       },
       error: () => {
+        if (secuencia !== this.secuenciaEstadosPedidos) {
+          return;
+        }
         this.estadoPedidoPorMesa.set({});
         this.errorMensaje.set('No se pudieron cargar los estados de tus pedidos');
       },
