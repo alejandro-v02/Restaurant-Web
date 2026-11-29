@@ -28,7 +28,7 @@
     }
 
     @if (cargando()) {
-      <p class="text-sm text-gray-500">Cargando…</p>
+      <p class="text-sm text-gray-500" role="status" aria-live="polite">Cargando…</p>
     } @else {
       <section class="mb-4">
         <div class="flex gap-2 overflow-x-auto pb-2">

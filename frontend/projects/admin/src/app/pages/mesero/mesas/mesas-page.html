@@ -12,7 +12,7 @@
     }
 
     @if (cargando()) {
-      <p class="text-sm text-gray-500">Cargando…</p>
+      <p class="text-sm text-gray-500" role="status" aria-live="polite">Cargando…</p>
     } @else if (vista() === 'personas' && mesaSeleccionada(); as mesa) {
       <div class="flex flex-col gap-4">
         <h2 class="text-xl font-semibold">Mesa {{ mesa.numero }}</h2>

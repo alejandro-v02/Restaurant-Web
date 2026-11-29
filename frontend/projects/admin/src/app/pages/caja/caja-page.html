@@ -1,5 +1,5 @@
 @if (cargando()) {
-  <p class="text-sm text-gray-500">Cargando…</p>
+  <p class="text-sm text-gray-500" role="status" aria-live="polite">Cargando…</p>
 } @else if (!turno()) {
   <div class="max-w-sm border border-gray-300 p-4">
     <h2 class="mb-3 text-sm font-semibold">Abrir turno de caja</h2>

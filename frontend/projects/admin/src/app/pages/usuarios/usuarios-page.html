@@ -6,7 +6,7 @@
 
   <section class="border border-gray-300">
     @if (cargando()) {
-      <p class="p-4 text-sm text-gray-500">Cargando…</p>
+      <p class="p-4 text-sm text-gray-500" role="status" aria-live="polite">Cargando…</p>
     } @else {
       <div class="overflow-x-auto">
         <table class="min-w-[42rem] w-full text-left">
