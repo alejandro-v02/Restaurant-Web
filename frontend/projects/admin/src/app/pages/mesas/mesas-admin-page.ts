@@ -107,7 +107,12 @@ export class MesasAdminPage {
         this.meseros.set(usuarios.filter((usuario) => usuario.rol === 'MESERO'));
         this.cargarMesas();
       },
-      error: () => this.cargarMesas(),
+      error: (error) => {
+        this.notificacionService.error(
+          error?.error?.message ?? 'No se pudieron cargar los meseros',
+        );
+        this.cargarMesas();
+      },
     });
   }
 
