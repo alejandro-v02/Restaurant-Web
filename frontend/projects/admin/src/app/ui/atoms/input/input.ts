@@ -20,7 +20,7 @@ export class InputAtom implements ControlValueAccessor {
   readonly type = input<InputType>('text');
   readonly placeholder = input('');
   readonly autocomplete = input('off');
-  readonly inputmode = input<'text' | 'numeric'>('text');
+  readonly inputmode = input<'text' | 'numeric' | 'decimal'>('text');
 
   value = '';
   disabled = false;

@@ -9,6 +9,7 @@
         <ui-input
           id="monto-apertura"
           type="text"
+          inputmode="decimal"
           placeholder="0"
           [ngModel]="montoApertura()"
           (ngModelChange)="montoApertura.set($event)"
@@ -28,6 +29,7 @@
       <div class="flex w-full flex-wrap items-center gap-2 sm:w-auto">
         <ui-input
           type="text"
+          inputmode="decimal"
           placeholder="Monto final en caja"
           [ngModel]="montoCierre()"
           (ngModelChange)="montoCierre.set($event)"
@@ -67,6 +69,7 @@
               <label class="mb-1 block text-xs text-gray-500">Propina (opcional)</label>
               <ui-input
                 type="text"
+                inputmode="decimal"
                 placeholder="0"
                 [ngModel]="propina()"
                 (ngModelChange)="propina.set($event)"
