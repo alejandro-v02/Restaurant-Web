@@ -31,6 +31,7 @@
           type="text"
           inputmode="decimal"
           placeholder="Monto final en caja"
+          ariaLabel="Monto final en caja"
           [ngModel]="montoCierre()"
           (ngModelChange)="montoCierre.set($event)"
         />
@@ -71,6 +72,7 @@
                 type="text"
                 inputmode="decimal"
                 placeholder="0"
+                ariaLabel="Propina (opcional)"
                 [ngModel]="propina()"
                 (ngModelChange)="propina.set($event)"
               />
