@@ -130,6 +130,7 @@ export class CajaPage implements OnDestroy {
         next: () => {
           this.procesandoCobro.set(null);
           this.pedidoCobrandoId.set(null);
+          this.secuenciaPedidos += 1;
           this.pedidos.update((actuales) =>
             actuales.filter((actual) => actual.pedidoId !== pedido.pedidoId),
           );
