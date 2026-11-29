@@ -60,6 +60,8 @@ export class CajaPage implements OnDestroy {
     this.cajaService.abrirTurno(monto).subscribe({
       next: (turno) => {
         this.procesandoAbrir.set(false);
+        this.secuenciaPedidos += 1;
+        this.ultimoIntentoFallo = false;
         this.turno.set(turno);
         this.montoApertura.set('');
         this.cargarPedidos();
@@ -95,6 +97,8 @@ export class CajaPage implements OnDestroy {
     this.cajaService.cerrarTurno(turno.id, monto).subscribe({
       next: () => {
         this.procesandoCerrar.set(false);
+        this.secuenciaPedidos += 1;
+        this.ultimoIntentoFallo = false;
         this.mostrarCerrar.set(false);
         this.turno.set(null);
         this.pedidos.set([]);
