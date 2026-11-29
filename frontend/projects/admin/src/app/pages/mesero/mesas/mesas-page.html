@@ -88,8 +88,9 @@
           @for (mesa of mesas(); track mesa.id) {
             <button
               type="button"
-              class="aspect-square border text-sm"
+              class="aspect-square border text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 disabled:cursor-not-allowed disabled:opacity-50"
               [class]="claseNumero(mesa)"
+              [disabled]="mesa.meseroId !== usuario()?.id && !(mesa.estado === 'LIBRE' && !mesa.meseroId)"
               (click)="onSeleccionarNumero(mesa)"
             >
               {{ mesa.numero }}
