@@ -180,6 +180,10 @@ export class MesasPage {
         });
         this.estadoPedidoPorMesa.set(mapa);
       },
+      error: () => {
+        this.estadoPedidoPorMesa.set({});
+        this.errorMensaje.set('No se pudieron cargar los estados de tus pedidos');
+      },
     });
   }
 }
