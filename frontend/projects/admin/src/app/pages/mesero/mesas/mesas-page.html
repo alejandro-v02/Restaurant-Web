@@ -69,8 +69,9 @@
                 </span>
                 <button
                   type="button"
-                  class="border-l border-gray-900 px-2 py-2 text-sm text-gray-500 disabled:opacity-40"
+                  class="border-l border-gray-900 px-2 py-2 text-sm text-gray-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 disabled:opacity-40"
                   [disabled]="procesando()"
+                  aria-label="Liberar mesa {{ mesa.numero }}"
                   (click)="onLiberar(mesa)"
                 >
                   ✕
