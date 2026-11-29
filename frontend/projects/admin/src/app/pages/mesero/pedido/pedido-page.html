@@ -57,7 +57,8 @@
             <div class="mt-2 flex items-center gap-3">
               <button
                 type="button"
-                class="h-9 w-9 border border-gray-300 text-lg disabled:opacity-40"
+                class="h-9 w-9 border border-gray-300 text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 disabled:opacity-40"
+                aria-label="Quitar una unidad de {{ producto.nombre }}"
                 [disabled]="cantidadDe(producto.id) === 0"
                 (click)="onDecrementar(producto)"
               >
@@ -66,7 +67,8 @@
               <span class="w-6 text-center text-sm font-semibold">{{ cantidadDe(producto.id) }}</span>
               <button
                 type="button"
-                class="h-9 w-9 border border-gray-300 text-lg"
+                class="h-9 w-9 border border-gray-300 text-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900"
+                aria-label="Agregar una unidad de {{ producto.nombre }}"
                 (click)="onIncrementar(producto)"
               >
                 +
@@ -116,7 +118,8 @@
                   <div class="flex items-center gap-2">
                     <button
                       type="button"
-                      class="h-8 w-8 border border-gray-300 text-sm disabled:opacity-40"
+                      class="h-8 w-8 border border-gray-300 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 disabled:opacity-40"
+                      aria-label="Reducir unidades a entregar de {{ nombreProducto(item.productoId) }}"
                       [disabled]="cantidadEntregarDe(item) <= 1"
                       (click)="onAjustarCantidadEntregar(item, -1)"
                     >
@@ -125,7 +128,8 @@
                     <span class="text-sm">{{ cantidadEntregarDe(item) }} de {{ item.cantidad }}</span>
                     <button
                       type="button"
-                      class="h-8 w-8 border border-gray-300 text-sm disabled:opacity-40"
+                      class="h-8 w-8 border border-gray-300 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-900 disabled:opacity-40"
+                      aria-label="Aumentar unidades a entregar de {{ nombreProducto(item.productoId) }}"
                       [disabled]="cantidadEntregarDe(item) >= item.cantidad"
                       (click)="onAjustarCantidadEntregar(item, 1)"
                     >
